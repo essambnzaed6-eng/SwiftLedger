@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SwiftLedger — إدارة المبيعات والمخزون</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f5c52" />
   <script src="https://unpkg.com/html5-qrcode"></script>
   <style>
     :root {
@@ -783,6 +785,12 @@
     }
 
     renderAll();
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
